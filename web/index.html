@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Record Management System</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6fa;margin:0;padding:25px;color:#222}
+.container{max-width:900px;margin:auto;background:white;padding:25px;border-radius:10px}
+h1{color:#243b64;text-align:center}p{text-align:center;color:#555}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:bold;display:block;margin-bottom:5px}
+input,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #bbb;border-radius:5px;font:inherit}
+textarea{min-height:65px;resize:vertical}.full{grid-column:1/-1}
+button{background:#243b64;color:white;border:0;padding:12px 20px;border-radius:5px;cursor:pointer;font-size:15px}
+.actions{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+a{color:#174ea6}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Student Record Management System</h1>
+<p>Enter and save student details in one place.</p>
+<form action="/save" method="post">
+<div class="grid">
+<div><label>Student Name *</label><input name="name" required></div>
+<div><label>USN *</label><input name="usn" required></div>
+<div><label>Semester</label><input name="semester" placeholder="e.g. 3"></div>
+<div><label>Section</label><input name="section" placeholder="e.g. A"></div>
+<div><label>Branch</label><input name="branch" placeholder="e.g. CSE"></div>
+<div><label>Previous Semester CGPA</label><input name="cgpa" placeholder="e.g. 8.5"></div>
+<div class="full"><label>Activities / Events Participated In</label><textarea name="activities"></textarea></div>
+<div class="full"><label>Clubs / Student Chapters</label><textarea name="clubs"></textarea></div>
+<div class="full"><label>Leave Details (if any)</label><textarea name="leaveReason"></textarea></div>
+<div class="full"><label>Marks / Academic Performance</label><textarea name="marks"></textarea></div>
+<div class="full"><label>Achievements / Awards</label><textarea name="achievements"></textarea></div>
+<div class="full"><label>Other Details</label><textarea name="other"></textarea></div>
+</div>
+<div class="actions"><button type="submit">Save Student Details</button><a href="/records">View All Saved Records</a></div>
+</form>
+</div>
+</body>
+</html>
